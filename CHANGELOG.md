@@ -125,3 +125,7 @@ Changes compared with the original Mop Mania.
 - **Putrid Python's note** replaces "Sincerely, Putrid Python"; **the Mirror** shows your own character's
   reflection; **the boxes** after the Mucus Maw and Grime Cleaner fights are drawn.
 - All existing lines, delays, rewards and battles are unchanged.
+
+## Edition 12 — centered on wide screens
+- **Web page:** on wide screens the console is capped at 90 columns and centered, so the game
+  no longer hugs the left edge (the widest art is 80 columns). Phones and narrow windows are unchanged.

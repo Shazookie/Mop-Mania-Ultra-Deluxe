@@ -116,7 +116,7 @@ label.speed { display: inline-flex; align-items: center; gap: 6px; color: var(--
   padding: 10px 4px 10px 12px;
   position: relative;
 }
-#term { height: 100%; }
+#term { height: 100%; margin: 0 auto; }  /* refit() caps its width on wide screens so the game sits centered */
 .loading {
   position: absolute; inset: 0; display: grid; place-items: center;
   color: var(--muted); font: 0.95rem var(--font-term);
@@ -421,9 +421,25 @@ kbd {
   });
   $("restart").addEventListener("click", () => { start(); term.focus(); });
 
-  const refit = () => { try { fit.fit(); } catch (e) {} };
+  // On wide screens the game's text (art is at most 80 columns) hugged the left edge.
+  // Cap the console at MAX_COLS columns and center it; narrower screens fill the width as before.
+  const MAX_COLS = 90;
+  const refit = () => {
+    try {
+      const el = $("term");
+      el.style.width = "";
+      const d = fit.proposeDimensions();
+      if (d && d.cols > MAX_COLS) {
+        const scrollbar = 15; // room xterm keeps for its scrollbar
+        const cell = (el.clientWidth - scrollbar) / d.cols;
+        el.style.width = Math.ceil(cell * MAX_COLS + scrollbar + 1) + "px";
+      }
+      fit.fit();
+    } catch (e) {}
+  };
   window.addEventListener("resize", refit);
-  if (window.ResizeObserver) new ResizeObserver(refit).observe($("term"));
+  // watch the cabinet, not #term: refit changes #term's own width
+  if (window.ResizeObserver) new ResizeObserver(refit).observe($("term").parentElement);
 
   (async function boot() {
     try {
